@@ -7,14 +7,14 @@ import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.is;
 
 @QuarkusTest
-class GreetingResourceTest {
+class CustomerResourceTest {
     @Test
-    void testHelloEndpoint() {
+    void testGetCustomerEndpoint() {
         given()
-          .when().get("/hello")
+          .when().get("/customer/count")
           .then()
              .statusCode(200)
-             .body(is("Hello from Quarkus REST"));
+             .body(is("0"));
     }
 
 }
